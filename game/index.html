@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Sigils — a card duel of the Ninth Tide</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="sea" aria-hidden="true"><div class="moon"></div><div class="swell w1"></div><div class="swell w2"></div><div class="swell w3"></div></div>
+
+<main id="table" aria-label="Tidebound Sigils card table">
+  <header id="foe-bar" class="bar">
+    <div class="portrait foe-portrait" id="foe-portrait" title="Attack the Drowned Cartographer">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="20" fill="#b8d8d2"/><path d="M18 92 Q50 58 82 92 Z" fill="#173f4a"/><path d="M28 30 Q50 6 72 30 L66 22 Q50 14 34 22Z" fill="#d9b45b"/><circle cx="43" cy="38" r="3" fill="#10222a"/><circle cx="57" cy="38" r="3" fill="#10222a"/><path d="M42 50 Q50 45 58 50" stroke="#10222a" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <div class="who"><h2>The Drowned Cartographer</h2><p id="foe-sub">Keeper of charts no living sailor drew</p></div>
+    <div class="stat life"><span class="stat-label">Life</span><strong id="foe-life">24</strong></div>
+    <div class="stat"><span class="stat-label">Tide</span><strong id="foe-tide">3/3</strong></div>
+    <div class="stat"><span class="stat-label">Deck</span><strong id="foe-deck">20</strong></div>
+    <div id="foe-hand" class="foe-hand" aria-label="Opponent hand"></div>
+  </header>
+
+  <section id="foe-board" class="board" aria-label="Opponent board"></section>
+
+  <section id="midline">
+    <div id="turn-banner">Your turn</div>
+    <div id="chain-meter" title="Play cards of the same sigil in a row to grow the chain">
+      <span class="chain-label">Sigil chain</span><span id="chain-pips"></span><strong id="chain-text">—</strong>
+    </div>
+    <p id="log" role="status">The tide is listening.</p>
+    <button id="end-turn" type="button">End turn <kbd>Space</kbd></button>
+  </section>
+
+  <section id="my-board" class="board" aria-label="Your board"></section>
+
+  <footer id="my-bar" class="bar">
+    <div class="portrait my-portrait">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="20" fill="#f2c99a"/><path d="M18 92 Q50 58 82 92 Z" fill="#6d2f4f"/><path d="M30 28 Q50 8 70 28 Q58 18 50 24 Q42 18 30 28Z" fill="#2c1c34"/><circle cx="43" cy="38" r="3" fill="#241423"/><circle cx="57" cy="38" r="3" fill="#241423"/><path d="M43 50 Q50 55 57 50" stroke="#241423" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <div class="who"><h2>You, the Sigil-Binder</h2><p>Bind the tide before it binds you</p></div>
+    <div class="stat life"><span class="stat-label">Life</span><strong id="my-life">24</strong></div>
+    <div class="stat tide-stat"><span class="stat-label">Tide</span><strong id="my-tide">3/3</strong><span id="tide-gems"></span></div>
+    <div class="stat"><span class="stat-label">Renown</span><strong id="my-score">0</strong></div>
+    <div class="stat"><span class="stat-label">Deck</span><strong id="my-deck">20</strong></div>
+    <button id="sound" type="button" aria-pressed="true">Sound on</button>
+  </footer>
+
+  <section id="hand" aria-label="Your hand"></section>
+  <p id="hint">Click a card to play it · click a glowing ally, then a foe (or the Cartographer) to attack · keys 1–7 play cards, Q–T choose attackers</p>
+</main>
+
+<div id="overlay">
+  <div id="overlay-card">
+    <p class="kicker" id="ov-kicker">A CARD DUEL OF THE NINTH TIDE</p>
+    <h1 id="ov-title">Tidebound<br>Sigils</h1>
+    <p id="ov-text">Outwit the Drowned Cartographer. Spend <b>Tide</b> to summon sigil-beasts, chain cards of one sigil to make them grow, and bring his life from 24 to nothing before the sea takes yours.</p>
+    <div id="ov-cards" aria-hidden="true"></div>
+    <ul id="ov-rules">
+      <li><b>Play</b> — click a hand card (or press 1–7). Its cost is paid in Tide.</li>
+      <li><b>Chain</b> — consecutive cards of the same sigil gain +1/+1 and Renown.</li>
+      <li><b>Attack</b> — click a ready ally, then an enemy beast or the Cartographer.</li>
+      <li><b>Guard</b> beasts must be attacked first. <b>Swift</b> beasts strike the turn they arrive.</li>
+    </ul>
+    <button id="ov-button" type="button">Begin the duel</button>
+    <p class="ov-foot" id="ov-foot">Keyboard &amp; mouse · no network · every card, name and sound made for this table</p>
+  </div>
+</div>
+
+<script src="src/game.js"></script>
+</body>
+</html>
